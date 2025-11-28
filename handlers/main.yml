@@ -4,7 +4,7 @@
     name: "{{ openvpn_service_name }}"
     state: restarted
   # Github Actions doesn't allow entrypoints, so PID 1 isn't an init system
-  when: ansible_service_mgr != "tail"
+  when: ansible_facts['service_mgr'] != "tail"
 
 - name: restart iptables
   service:
@@ -23,7 +23,7 @@
 
 - name: save iptables rules (Debian/Ubuntu and CentOS/RHEL/Fedora)
   shell: "{{ iptables_save_command }}"  # noqa command-instead-of-shell
-  when: ansible_os_family == 'Debian' or ansible_os_family == 'RedHat'
+  when: ansible_facts['os_family'] == 'Debian' or ansible_facts['os_family'] == 'RedHat'
   listen: "save iptables"
 
 - name: build and install policy

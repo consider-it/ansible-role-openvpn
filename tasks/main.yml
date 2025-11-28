@@ -2,9 +2,9 @@
 - name: Include vars for OpenVPN installation
   include_vars: "{{ item }}"
   with_first_found:
-    - "../vars/{{ ansible_distribution }}{{ ansible_distribution_major_version }}.yml"
-    - "../vars/{{ ansible_distribution }}.yml"
-    - "../vars/{{ ansible_os_family }}.yml"
+    - "../vars/{{ ansible_facts['distribution'] }}{{ ansible_facts['distribution_major_version'] }}.yml"
+    - "../vars/{{ ansible_facts['distribution'] }}.yml"
+    - "../vars/{{ ansible_facts['os_family'] }}.yml"
     - "../vars/empty.yml"
 
 - name: Set facts
@@ -50,7 +50,7 @@
 - name: Configure SELinux
   import_tasks: selinux.yml
   when:
-    - ansible_selinux.status == "enabled"
+    - ansible_facts['selinux']['status'] == "enabled"
 
 - name: Compare existing certs against 'clients' variable
   import_tasks: cert_sync_detection.yml

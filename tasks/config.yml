@@ -73,7 +73,7 @@
     owner: root
     group: root
     mode: 0400
-  when: ansible_os_family != 'Solaris'
+  when: ansible_facts['os_family'] != 'Solaris'
 
 - name: Create client config directory
   file:
@@ -121,4 +121,4 @@
     enabled: true
     state: started
   # Github Actions doesn't allow entrypoints, so PID 1 isn't an init system
-  when: ansible_service_mgr != "tail"
+  when: ansible_facts['service_mgr'] != "tail"

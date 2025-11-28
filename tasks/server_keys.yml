@@ -172,7 +172,7 @@
   ansible.builtin.package:
     name: cronie
     state: present
-  when: ansible_os_family == "RedHat" and crontab.rc != 0
+  when: ansible_facts['os_family'] == "RedHat" and crontab.rc != 0
 
 - name: Add cron to check every Saturday if the CRL needs to be renewed
   ansible.builtin.cron:
